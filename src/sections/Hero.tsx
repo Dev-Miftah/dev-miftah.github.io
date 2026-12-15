@@ -1,9 +1,12 @@
 import { Suspense, lazy, useEffect, useRef, useState } from "react";
 
 import { profile, stats } from "../data/profile";
-import { detectTier, type Tier } from "../lib/device";
-import { Magnetic } from "../ui/Magnetic";
+import { useTypewriter } from "../hooks/use-typewriter";
+import { detectTier, isCoarsePointer, prefersReducedMotion, type Tier } from "../lib/device";
+import { makeHeroInput, pushWave } from "../lib/hero-input";
 import { navClick } from "../lib/scroll";
+import { CodeGlyphs } from "../ui/CodeGlyphs";
+import { Magnetic } from "../ui/Magnetic";
 
 const HeroCanvas = lazy(() => import("../three/HeroCanvas"));
 
@@ -11,6 +14,9 @@ export function Hero() {
   const [tier, setTier] = useState<Tier>("off");
   const progress = useRef(0);
   const section = useRef<HTMLElement>(null);
+  const ripples = useRef<HTMLDivElement>(null);
+  const input = useRef(makeHeroInput());
+  const { typed, done } = useTypewriter("Uddin Rahi");
 
   // three.js is ~250 KB gzipped. Hold it back until the page has painted and
   // gone idle, so the hero text is readable long before the canvas arrives.
@@ -31,6 +37,86 @@ export function Hero() {
     };
   }, []);
 
+  // Drag to spin the globe, click to send a pulse through it. The hero copy is
+  // pointer-events:none so the whole section is grabbable; links opt back in.
+  useEffect(() => {
+    const el = section.current;
+    if (!el || isCoarsePointer() || prefersReducedMotion()) return;
+
+    const io = input.current;
+    let id: number | null = null;
+    let lastX = 0;
+    let lastY = 0;
+    let travelled = 0;
+
+    const onMove = (e: PointerEvent) => {
+      io.pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+      io.pointer.y = (e.clientY / window.innerHeight) * 2 - 1;
+
+      if (id === null || e.pointerId !== id) return;
+
+      const dx = e.clientX - lastX;
+      const dy = e.clientY - lastY;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      travelled += Math.abs(dx) + Math.abs(dy);
+
+      io.spin.x += dx * 0.005;
+      io.spin.y = Math.max(-0.7, Math.min(0.7, io.spin.y + dy * 0.004));
+      io.vel.x = dx * 0.005;
+      io.vel.y = dy * 0.002;
+    };
+
+    const onDown = (e: PointerEvent) => {
+      if (e.button !== 0) return;
+      id = e.pointerId;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      travelled = 0;
+      io.held = true;
+      el.setPointerCapture(e.pointerId);
+      el.dataset.grabbing = "true";
+    };
+
+    const onUp = (e: PointerEvent) => {
+      if (id === null || e.pointerId !== id) return;
+      id = null;
+      io.held = false;
+      delete el.dataset.grabbing;
+
+      // A press that barely moved is a click, not a drag
+      if (travelled < 7) {
+        const r = el.getBoundingClientRect();
+        pushWave(io, ((e.clientX - r.left) / r.width) * 2 - 1, ((e.clientY - r.top) / r.height) * 2 - 1);
+        ping(e.clientX - r.left, e.clientY - r.top);
+      }
+    };
+
+    const ping = (x: number, y: number) => {
+      const layer = ripples.current;
+      if (!layer) return;
+
+      const ring = document.createElement("span");
+      ring.className = "hero-ping";
+      ring.style.left = `${x}px`;
+      ring.style.top = `${y}px`;
+      ring.addEventListener("animationend", () => ring.remove(), { once: true });
+      layer.append(ring);
+    };
+
+    window.addEventListener("pointermove", onMove, { passive: true });
+    el.addEventListener("pointerdown", onDown);
+    el.addEventListener("pointerup", onUp);
+    el.addEventListener("pointercancel", onUp);
+
+    return () => {
+      window.removeEventListener("pointermove", onMove);
+      el.removeEventListener("pointerdown", onDown);
+      el.removeEventListener("pointerup", onUp);
+      el.removeEventListener("pointercancel", onUp);
+    };
+  }, []);
+
   useEffect(() => {
     const onScroll = () => {
       const h = section.current?.offsetHeight ?? window.innerHeight;
@@ -46,21 +132,26 @@ export function Hero() {
     <section
       id="top"
       ref={section}
-      className="relative flex min-h-[100svh] items-center overflow-hidden pt-24 pb-16 sm:pt-28"
+      className="hero-stage relative flex min-h-[100svh] items-center overflow-hidden pt-24 pb-16 sm:pt-28"
     >
       {/* Static backdrop — also the whole background at the "off" tier */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(60rem_40rem_at_50%_42%,rgba(255,199,44,0.11),transparent_68%),radial-gradient(44rem_30rem_at_82%_8%,rgba(61,220,255,0.07),transparent_60%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(52rem_36rem_at_72%_46%,rgba(255,199,44,0.1),transparent_66%),radial-gradient(40rem_28rem_at_88%_6%,rgba(61,220,255,0.06),transparent_60%)]"
       />
 
       {tier !== "off" && (
         <Suspense fallback={null}>
           <div className="absolute inset-0 animate-[fade-in_1.2s_ease_both]">
-            <HeroCanvas tier={tier} progress={progress} />
+            <HeroCanvas tier={tier} progress={progress} input={input} />
           </div>
         </Suspense>
       )}
+
+      <CodeGlyphs />
+
+      {/* Click pulses are appended here and remove themselves when they finish */}
+      <div ref={ripples} aria-hidden="true" className="pointer-events-none absolute inset-0 z-[7]" />
 
       {/* Keeps the copy legible over the particle field: a flat scrim on small
           screens, and on wide ones a wash that clears where the 3D actually sits. */}
@@ -74,7 +165,7 @@ export function Hero() {
         className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-ink-950"
       />
 
-      <div className="shell relative z-10">
+      <div className="shell pointer-events-none relative z-10">
         <p className="mono reveal flex items-center gap-2.5 text-amber-400" data-shown="true">
           <span
             className="h-1.5 w-1.5 rounded-full bg-amber-400"
@@ -83,13 +174,18 @@ export function Hero() {
           Available for remote work · {profile.timezone}
         </p>
 
-        <h1 className="display mt-5 text-[length:var(--step-3xl)]">
-          <span className="block overflow-hidden">
+        <h1 className="display mt-5 text-[length:var(--step-3xl)]" aria-label={profile.name}>
+          <span className="block overflow-hidden" aria-hidden="true">
             <span className="block animate-[rise_1s_cubic-bezier(.16,1,.3,1)_both]">Miftah</span>
           </span>
-          <span className="block overflow-hidden">
-            <span className="text-gradient block animate-[rise_1s_cubic-bezier(.16,1,.3,1)_.08s_both]">
-              Uddin Rahi
+          {/* aria-label above carries the name; this half is decoration */}
+          {/* The box is held open by an invisible copy of the full name, so the
+              gradient never resizes and nothing below reflows as it types. */}
+          <span className="relative block overflow-hidden">
+            <span className="invisible block">Uddin Rahi</span>
+            <span className="text-gradient absolute inset-0 block">
+              {typed}
+              <span className="type-caret" data-done={done || undefined} />
             </span>
           </span>
         </h1>
@@ -101,7 +197,7 @@ export function Hero() {
 
         <p className="lede mt-5 max-w-lg text-[length:var(--step-md)]">{profile.pitch}</p>
 
-        <div className="mt-8 flex flex-wrap items-center gap-3">
+        <div className="pointer-events-auto mt-8 flex flex-wrap items-center gap-3">
           <Magnetic>
             <a href="#work" onClick={navClick("work")} className="btn btn-primary">
               See the work
@@ -143,16 +239,20 @@ export function Hero() {
         </dl>
       </div>
 
-      <div className="absolute inset-x-0 bottom-5 z-10 hidden justify-center lg:flex">
-        <a
-          href="#work"
-          onClick={navClick("work")}
-          aria-hidden="true"
-          tabIndex={-1}
-          className="mono text-dim transition-colors hover:text-amber-400"
-        >
-          Scroll ↓
-        </a>
+      <div className="pointer-events-none absolute inset-x-0 bottom-5 z-10 hidden items-center justify-between lg:flex">
+        <span className="shell flex items-center justify-between">
+          <span className="mono text-dim/70">Drag to spin · click to pulse</span>
+
+          <a
+            href="#work"
+            onClick={navClick("work")}
+            aria-hidden="true"
+            tabIndex={-1}
+            className="mono pointer-events-auto text-dim transition-colors hover:text-amber-400"
+          >
+            Scroll ↓
+          </a>
+        </span>
       </div>
     </section>
   );

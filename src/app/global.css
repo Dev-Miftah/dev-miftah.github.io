@@ -104,6 +104,83 @@
     scroll-margin-top: 4.5rem;
   }
 
+  /* ── Hero interaction ────────────────────────────────────────────────── */
+  .hero-stage {
+    cursor: grab;
+    touch-action: pan-y;
+  }
+
+  .hero-stage[data-grabbing] {
+    cursor: grabbing;
+  }
+
+  /* Expanding ring dropped at the click point. Pure CSS so it still fires at
+     the "off" tier, where there is no canvas to put a pulse through. */
+  .hero-ping {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    margin: -7px 0 0 -7px;
+    border: 1px solid color-mix(in oklab, var(--color-amber-400) 70%, transparent);
+    border-radius: 50%;
+    animation: ping-out 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .glyph {
+    position: absolute;
+    pointer-events: auto;
+    cursor: grab;
+    touch-action: none;
+    padding: 0.35em 0.6em;
+    border: 1px solid color-mix(in oklab, var(--glyph) 28%, transparent);
+    border-radius: 0.75rem;
+    background: color-mix(in oklab, var(--glyph) 7%, transparent);
+    font-family: var(--font-mono);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    color: color-mix(in oklab, var(--glyph) 85%, white);
+    backdrop-filter: blur(6px);
+    box-shadow:
+      0 0 0 1px rgb(255 255 255 / 0.02) inset,
+      0 0 calc(18px + var(--heat, 0) * 26px) color-mix(in oklab, var(--glyph) calc(14% + var(--heat, 0) * 36%), transparent);
+    transition:
+      border-color 0.3s var(--ease-out),
+      background-color 0.3s var(--ease-out);
+    will-change: transform;
+  }
+
+  .glyph[data-tone="warm"] {
+    --glyph: var(--color-amber-400);
+  }
+
+  .glyph[data-tone="cool"] {
+    --glyph: var(--color-cyan-400);
+  }
+
+  .glyph:hover {
+    border-color: color-mix(in oklab, var(--glyph) 55%, transparent);
+    background: color-mix(in oklab, var(--glyph) 13%, transparent);
+  }
+
+  .glyph[data-held] {
+    cursor: grabbing;
+  }
+
+  .type-caret {
+    display: inline-block;
+    width: 0.055em;
+    height: 0.72em;
+    margin-left: 0.07em;
+    vertical-align: baseline;
+    background: var(--color-amber-400);
+    animation: caret 1s steps(1) infinite;
+  }
+
+  .type-caret[data-done] {
+    animation: caret-fade 1.6s 1.1s var(--ease-out) forwards;
+  }
+
   /* ── Type ────────────────────────────────────────────────────────────── */
   .display {
     font-family: var(--font-display);
@@ -317,6 +394,34 @@
   }
 }
 
+@keyframes ping-out {
+  from {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(14);
+    opacity: 0;
+  }
+}
+
+@keyframes caret {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes caret-fade {
+  to {
+    opacity: 0;
+  }
+}
+
 @keyframes dialog-in {
   from {
     opacity: 0;
@@ -360,5 +465,14 @@
   .reveal {
     opacity: 1;
     transform: none;
+  }
+
+  /* No grab cursor where nothing can be grabbed, and no blinking caret */
+  .hero-stage {
+    cursor: auto;
+  }
+
+  .type-caret {
+    display: none;
   }
 }

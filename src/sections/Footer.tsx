@@ -11,18 +11,6 @@ export function Footer() {
           © {YEAR} {profile.name} · {profile.location}
         </p>
 
-        <p className="text-[length:var(--step-xs)] text-dim">
-          Built with React, Vite and three.js ·{" "}
-          <a
-            href={`${profile.links.github}/dev-miftah.github.io`}
-            target="_blank"
-            rel="noreferrer noopener"
-            className="text-muted underline-offset-4 transition-colors hover:text-amber-300 hover:underline"
-          >
-            source on GitHub
-          </a>
-        </p>
-
         <button
           type="button"
           onClick={() => scrollToId("top")}

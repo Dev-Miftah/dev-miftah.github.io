@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Canvas } from "@react-three/fiber";
 
-import { TIER_CONFIG, isCoarsePointer, type Tier } from "../lib/device";
+import { TIER_CONFIG, type Tier } from "../lib/device";
+import type { HeroInput } from "../lib/hero-input";
 import { GridFloor } from "./GridFloor";
 import { ParticleCore } from "./ParticleCore";
 
@@ -9,11 +10,12 @@ type Props = {
   tier: Exclude<Tier, "off">;
   /** Hero scroll progress, 0 → 1. A ref so scrolling never re-renders React. */
   progress: React.RefObject<number>;
+  /** Pointer state owned by the hero section — see lib/hero-input. */
+  input: React.RefObject<HeroInput>;
 };
 
-export default function HeroCanvas({ tier, progress }: Props) {
+export default function HeroCanvas({ tier, progress, input }: Props) {
   const config = TIER_CONFIG[tier];
-  const pointer = useRef({ x: 0, y: 0 });
   const host = useRef<HTMLDivElement>(null);
   const [running, setRunning] = useState(true);
 
@@ -36,18 +38,6 @@ export default function HeroCanvas({ tier, progress }: Props) {
     return () => document.removeEventListener("visibilitychange", onVisibility);
   }, []);
 
-  useEffect(() => {
-    if (isCoarsePointer()) return;
-
-    const onMove = (e: PointerEvent) => {
-      pointer.current.x = (e.clientX / window.innerWidth) * 2 - 1;
-      pointer.current.y = (e.clientY / window.innerHeight) * 2 - 1;
-    };
-
-    window.addEventListener("pointermove", onMove, { passive: true });
-    return () => window.removeEventListener("pointermove", onMove);
-  }, []);
-
   return (
     <div ref={host} className="absolute inset-0" aria-hidden="true">
       <Canvas
@@ -56,7 +46,7 @@ export default function HeroCanvas({ tier, progress }: Props) {
         gl={{ antialias: false, alpha: true, powerPreference: "high-performance" }}
         camera={{ position: [0, 0, 7.4], fov: 46, near: 0.1, far: 60 }}
       >
-        <ParticleCore count={config.particles} progress={progress} pointer={pointer} />
+        <ParticleCore count={config.particles} progress={progress} input={input} />
         {config.floor && <GridFloor progress={progress} />}
       </Canvas>
     </div>

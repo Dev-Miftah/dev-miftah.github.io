@@ -52,6 +52,6 @@
   --step-3xl: clamp(3.2rem, 1.5rem + 7.4vw, 9rem);
 
   --gutter: clamp(1.15rem, 0.6rem + 2.6vw, 4rem);
-  --section-y: clamp(3rem, 1.75rem + 3.5vw, 5rem);
+  --section-y: clamp(2.5rem, 1.5rem + 2.5vw, 4rem);
   --shell: 80rem;
 }
