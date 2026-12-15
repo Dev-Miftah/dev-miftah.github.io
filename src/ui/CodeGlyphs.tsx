@@ -2,7 +2,10 @@ import { useEffect, useRef } from "react";
 
 import { prefersReducedMotion } from "../lib/device";
 
-/** Home position in % of the hero, drift amplitude in px, and a phase offset. */
+/**
+ * Home position in % of the hero, drift amplitude in px, and a phase offset.
+ * `wide` ones sit in the left gutter and only appear once there is a gutter.
+ */
 const GLYPHS = [
   { t: "</>", x: 61, y: 20, size: 1.05, amp: 16, phase: 0.0, tone: "warm" },
   { t: "{ }", x: 87, y: 31, size: 0.82, amp: 13, phase: 1.3, tone: "cool" },
@@ -10,6 +13,8 @@ const GLYPHS = [
   { t: "[ ]", x: 79, y: 81, size: 0.76, amp: 14, phase: 3.1, tone: "warm" },
   { t: "( )", x: 93, y: 60, size: 0.7, amp: 11, phase: 1.8, tone: "warm" },
   { t: "&&", x: 68, y: 47, size: 0.66, amp: 15, phase: 2.7, tone: "cool" },
+  { t: "#!", x: 7, y: 27, size: 0.68, amp: 12, phase: 0.7, tone: "cool", wide: true },
+  { t: "::", x: 8.5, y: 74, size: 0.6, amp: 14, phase: 3.6, tone: "warm", wide: true },
 ] as const;
 
 type Node = {
@@ -187,7 +192,7 @@ export function CodeGlyphs() {
           tabIndex={-1}
           data-glyph
           data-tone={g.tone}
-          className="glyph"
+          className={`glyph${"wide" in g && g.wide ? " max-2xl:hidden" : ""}`}
           style={{
             left: 0,
             top: 0,

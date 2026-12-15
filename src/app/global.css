@@ -167,20 +167,6 @@
     cursor: grabbing;
   }
 
-  .type-caret {
-    display: inline-block;
-    width: 0.055em;
-    height: 0.72em;
-    margin-left: 0.07em;
-    vertical-align: baseline;
-    background: var(--color-amber-400);
-    animation: caret 1s steps(1) infinite;
-  }
-
-  .type-caret[data-done] {
-    animation: caret-fade 1.6s 1.1s var(--ease-out) forwards;
-  }
-
   /* ── Type ────────────────────────────────────────────────────────────── */
   .display {
     font-family: var(--font-display);
@@ -405,23 +391,6 @@
   }
 }
 
-@keyframes caret {
-  0%,
-  49% {
-    opacity: 1;
-  }
-  50%,
-  100% {
-    opacity: 0;
-  }
-}
-
-@keyframes caret-fade {
-  to {
-    opacity: 0;
-  }
-}
-
 @keyframes dialog-in {
   from {
     opacity: 0;
@@ -467,12 +436,8 @@
     transform: none;
   }
 
-  /* No grab cursor where nothing can be grabbed, and no blinking caret */
+  /* No grab cursor where nothing can be grabbed */
   .hero-stage {
     cursor: auto;
-  }
-
-  .type-caret {
-    display: none;
   }
 }

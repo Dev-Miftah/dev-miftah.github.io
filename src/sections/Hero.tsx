@@ -6,6 +6,7 @@ import { detectTier, isCoarsePointer, prefersReducedMotion, type Tier } from "..
 import { makeHeroInput, pushWave } from "../lib/hero-input";
 import { navClick } from "../lib/scroll";
 import { CodeGlyphs } from "../ui/CodeGlyphs";
+import { SideRail } from "../ui/SideRail";
 import { Magnetic } from "../ui/Magnetic";
 
 const HeroCanvas = lazy(() => import("../three/HeroCanvas"));
@@ -16,7 +17,7 @@ export function Hero() {
   const section = useRef<HTMLElement>(null);
   const ripples = useRef<HTMLDivElement>(null);
   const input = useRef(makeHeroInput());
-  const { typed, done } = useTypewriter("Uddin Rahi");
+  const { typed } = useTypewriter("Uddin Rahi");
 
   // three.js is ~250 KB gzipped. Hold it back until the page has painted and
   // gone idle, so the hero text is readable long before the canvas arrives.
@@ -148,6 +149,7 @@ export function Hero() {
         </Suspense>
       )}
 
+      <SideRail />
       <CodeGlyphs />
 
       {/* Click pulses are appended here and remove themselves when they finish */}
@@ -183,10 +185,7 @@ export function Hero() {
               gradient never resizes and nothing below reflows as it types. */}
           <span className="relative block overflow-hidden">
             <span className="invisible block">Uddin Rahi</span>
-            <span className="text-gradient absolute inset-0 block">
-              {typed}
-              <span className="type-caret" data-done={done || undefined} />
-            </span>
+            <span className="text-gradient absolute inset-0 block">{typed}</span>
           </span>
         </h1>
 
