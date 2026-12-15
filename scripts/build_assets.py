@@ -1,13 +1,22 @@
 #!/usr/bin/env python3
 """Rebuilds public/work/** from the original full-size artwork.
 
-Sources live outside this repo (the Anexa Soft site and the EcoLogistik store
-assets), so this script is the record of where each image came from and how it
-was sized. Run it again whenever a source image changes:
+Sources live outside this repo, so this script is the record of where each
+image came from and how it was sized. Run it again whenever a source changes:
 
-    python3 scripts/build_assets.py --anexa /path/to/anexa-soft --eco /path/to/eco
+    python3 scripts/build_assets.py --anexa ../../agency/anexa-soft --extra /path/to/extra
+
+`--extra` is a folder holding the artwork that does not come from the Anexa Soft
+site, one subfolder per project:
+
+    extra/eco/      cover.jpg, icon.png, screens/shot-0..7.png   (make_eco_cover.py)
+    extra/globiz/   cover.jpg, icon.png, raw/shot-0..4.png       (make_globiz_cover.py)
+    extra/ocr/      icon.png, raw/{hero,home,crop,...}.png       (github.com/Dev-Miftah/ocr-scanner)
 """
-import argparse, os, shutil
+import argparse
+import os
+import shutil
+
 from PIL import Image
 
 COVER_W = 1600        # 5:3 hero/card art
@@ -38,8 +47,19 @@ ANEXA = {
                    ["daktardesk-clinic-management/screen-2.jpg"], "wide"),
 }
 
-ICONS = {"pro-live": "pro-live/icon.png", "streamdoing": "streamdoing/icon.png",
-         "home-cams": "home-cams/icon.png"}
+ANEXA_ICONS = {"pro-live": "pro-live/icon.png", "streamdoing": "streamdoing/icon.png",
+               "home-cams": "home-cams/icon.png"}
+
+# slug -> (subfolder, cover, [gallery], kind). Galleries keep the order the case
+# study tells its story in, which is not the order the files were downloaded in.
+EXTRA = {
+    "ecologistik": ("eco", "cover.jpg", [f"screens/shot-{i}.png" for i in range(8)], "phone"),
+    "globiz": ("globiz", "cover.jpg", [f"raw/shot-{i}.png" for i in range(5)], "phone"),
+    "ocr-scanner": ("ocr", "raw/hero.png", [
+        "raw/home.png", "raw/crop.png", "raw/text-bangla.png", "raw/word-boxes.png",
+        "raw/languages.png", "raw/search-results.png", "raw/dark-home.png", "raw/bangla-ui.png",
+    ], "phone"),
+}
 
 
 def emit(src, dst, width, quality=80):
@@ -60,7 +80,7 @@ def emit_icon(src, dst, size=192):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--anexa", required=True, help="anexa-soft checkout root")
-    ap.add_argument("--eco", required=True, help="folder holding EcoLogistik cover.jpg, icon.png, screens/")
+    ap.add_argument("--extra", required=True, help="folder of eco/, globiz/ and ocr/ artwork")
     ap.add_argument("--out", default=os.path.join(os.path.dirname(__file__), "..", "public", "work"))
     a = ap.parse_args()
 
@@ -70,21 +90,25 @@ def main():
         shutil.rmtree(out)
 
     total = 0
+
     for slug, (cover, shots, kind) in ANEXA.items():
         total += emit(os.path.join(base, cover), f"{out}/{slug}/cover.webp", COVER_W)
         w = SHOT_W if kind == "phone" else WIDE_W
         for i, s in enumerate(shots, 1):
             total += emit(os.path.join(base, s), f"{out}/{slug}/shot-{i}.webp", w)
-        if slug in ICONS:
-            emit_icon(os.path.join(base, ICONS[slug]), f"{out}/{slug}/icon.webp")
+        if slug in ANEXA_ICONS:
+            emit_icon(os.path.join(base, ANEXA_ICONS[slug]), f"{out}/{slug}/icon.webp")
         print(f"  {slug}: 1 cover + {len(shots)} shots")
 
-    total += emit(os.path.join(a.eco, "cover.jpg"), f"{out}/ecologistik/cover.webp", COVER_W)
-    for i in range(8):
-        total += emit(os.path.join(a.eco, "screens", f"shot-{i}.png"),
-                      f"{out}/ecologistik/shot-{i + 1}.webp", SHOT_W)
-    emit_icon(os.path.join(a.eco, "icon.png"), f"{out}/ecologistik/icon.webp")
-    print(f"  ecologistik: 1 cover + 8 shots")
+    for slug, (folder, cover, shots, kind) in EXTRA.items():
+        src = os.path.join(a.extra, folder)
+        total += emit(os.path.join(src, cover), f"{out}/{slug}/cover.webp", COVER_W)
+        w = SHOT_W if kind == "phone" else WIDE_W
+        for i, s in enumerate(shots, 1):
+            total += emit(os.path.join(src, s), f"{out}/{slug}/shot-{i}.webp", w)
+        emit_icon(os.path.join(src, "icon.png"), f"{out}/{slug}/icon.webp")
+        print(f"  {slug}: 1 cover + {len(shots)} shots")
+
     print(f"total {total / 1024 / 1024:.2f} MB in {out}")
 
 

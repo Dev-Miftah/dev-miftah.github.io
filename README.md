@@ -62,7 +62,7 @@ silently kills every `mt-*` / `mb-*` on the page. Keep new rules inside a layer.
 | initial JS | ~85 KB gzipped |
 | three.js | separate chunk, ~245 KB gz, fetched only after `load` + idle |
 | reduced motion / no WebGL | canvas never mounts, three.js never downloads |
-| project artwork | WebP, lazy, ~2.6 MB across 13 projects |
+| project artwork | WebP, lazy, ~3.2 MB across 15 projects |
 
 `build.modulePreload` is off on purpose: Vite otherwise puts a `modulepreload`
 link for the three.js chunk in `index.html`, so every visitor downloads it even
@@ -84,12 +84,22 @@ backgrounded.
 The source images live outside this repo. The scripts record where each one came
 from and how it was sized; they need `pillow` and fetch Inter on first run.
 
+Anexa Soft ships cover art with every project; EcoLogistik and GLOBIZ do not, so
+their covers are composed here from store screenshots in the same visual
+language. `scripts/_cover.py` holds the shared layout helpers.
+
+The `--extra` folder holds artwork that is not in the Anexa Soft checkout, as
+`eco/`, `globiz/` and `ocr/` subfolders.
+
 ```bash
 # EcoLogistik cover, composed from Play Store screenshots
-python3 scripts/make_eco_cover.py
+python3 scripts/make_eco_cover.py --src /path/to/extra/eco
+
+# GLOBIZ cover, composed from its Play Store marketing graphics
+python3 scripts/make_globiz_cover.py --src /path/to/extra/globiz
 
 # All project artwork → public/work/**
-python3 scripts/build_assets.py --anexa ../../agency/anexa-soft --eco /path/to/eco-assets
+python3 scripts/build_assets.py --anexa ../../agency/anexa-soft --extra /path/to/extra
 
 # Link-preview card → public/og.png
 python3 scripts/make_og.py

@@ -113,6 +113,64 @@ export const projects: Project[] = [
     ]),
   },
 
+  // ── OCR Scanner ─────────────────────────────────────────────────────────
+  {
+    slug: "ocr-scanner",
+    title: "OCR Scanner",
+    name: "Offline Document OCR",
+    tagline:
+      "Scan documents and turn them into text on your phone, in 120+ languages, without sending a single page to the cloud.",
+    summary:
+      "Most scanner apps upload your pages to a server to read them, ask for an account, or lock OCR behind a subscription. This one carries Tesseract 5 compiled into the app, so recognition, editing, search and history all run on the device — and keep working in airplane mode.",
+    category: "app",
+    feature: true,
+    accent: "#2E5BFF",
+    cover: cover("ocr-scanner", "OCR Scanner: corner adjust, the home screen, and a receipt with word boxes", 1600, 976),
+    icon: "/work/ocr-scanner/icon.webp",
+    tech: [
+      "Flutter",
+      "Dart",
+      "Dart FFI",
+      "Tesseract 5.5",
+      "OpenCV",
+      "Riverpod",
+      "go_router",
+      "drift (SQLite)",
+      "GitHub Actions",
+    ],
+    facts: [
+      { label: "Type", value: "Open-source product" },
+      { label: "Role", value: "Design, development, testing, release" },
+      { label: "Platform", value: "Android, iOS & desktop" },
+      { label: "Release", value: "v0.1.0 · December 2026" },
+      { label: "Licence", value: "Apache-2.0" },
+    ],
+    highlights: [
+      "tesseract_ffi: a Dart FFI binding to Tesseract 5.5, built from source with Leptonica by a Dart build hook — no prebuilt binaries, with progress, cancellation, word boxes and orientation detection.",
+      "ocr_kit: a pure-Dart OCR layer running the engine on a background isolate, with OpenCV handling deskew, denoise, binarise, edge detection and perspective correction.",
+      "Live page outline in the camera that shoots by itself once the page holds still, plus corner drag with a magnifier.",
+      "120+ languages and 37 scripts, downloadable in fast, standard or best quality — resumable, cancellable and checksum-verified.",
+      "Confidence score on every result, and word boxes that highlight doubtful words in red.",
+      "Searchable history in drift/SQLite, filterable by date, with swipe-to-delete and undo.",
+      "Light and dark themes, Material You, and a full Bangla translation of the interface.",
+      "No account, no ads, no analytics: the only network call the app makes is a language download you start yourself.",
+    ],
+    links: [
+      { label: "View on GitHub", href: "https://github.com/Dev-Miftah/ocr-scanner", primary: true },
+      { label: "Download APK", href: "https://github.com/Dev-Miftah/ocr-scanner/releases/latest" },
+    ],
+    gallery: shots("ocr-scanner", [540, 1200], [
+      ["OCR Scanner home screen with scan, images and PDF actions over the recognition history", "History on the home screen"],
+      ["Adjusting the four corners of a photographed page", "Edge detection and corner adjust"],
+      ["Recognised Bangla text with confidence, word count and language", "Bangla text, recognised offline"],
+      ["A receipt with a box drawn around every recognised word", "Word boxes and confidence"],
+      ["Language manager with Bangla installed and Amharic downloading", "Download only the languages you need"],
+      ["History filtered to the last 7 days", "Filter the history by date"],
+      ["Home screen in dark mode", "Dark mode"],
+      ["The app interface translated into Bangla", "Interface in English and Bangla"],
+    ]),
+  },
+
   // ── EcoLogistik ─────────────────────────────────────────────────────────
   {
     slug: "ecologistik",
@@ -262,6 +320,51 @@ export const projects: Project[] = [
       ["Party rooms list with room names and member counts", "Audio party rooms"],
       ["PK matches screen showing hosts paired head to head", "PK matches"],
       ["A party live room with twelve guest seats", "Party live, twelve seats"],
+    ]),
+  },
+
+  // ── GLOBIZ ──────────────────────────────────────────────────────────────
+  {
+    slug: "globiz",
+    title: "GLOBIZ",
+    name: "Marketplace App",
+    tagline:
+      "A marketplace that connects buyers and sellers across electronics, vehicles, real estate and services.",
+    summary:
+      "List anything, find anything, and talk to the seller without leaving the app. Built on a reusable custom widget library so new categories and listing types could be added quickly rather than rebuilt each time.",
+    category: "app",
+    accent: "#F07C22",
+    cover: cover("globiz", "GLOBIZ marketplace app cover with three phone screens"),
+    icon: "/work/globiz/icon.webp",
+    tech: ["Flutter", "Dart", "GetX", "Firebase", "Google Maps", "FCM"],
+    facts: [
+      { label: "Type", value: "Client project" },
+      { label: "Role", value: "Flutter development" },
+      { label: "Platform", value: "Android" },
+      { label: "Market", value: "Kenya" },
+      { label: "Status", value: "Live on Google Play" },
+    ],
+    highlights: [
+      "One listing flow covering electronics, vehicles, property, farm and services.",
+      "Search with filters, sort, price range and a map view of what is nearby.",
+      "Listings priced and localised for the Kenyan market.",
+      "In-app chat and offers between buyer and seller.",
+      "Seller stores with verified badges and their own listing pages.",
+      "A reusable custom widget library underneath, so a new category is configuration rather than new screens.",
+    ],
+    links: [
+      {
+        label: "Google Play",
+        href: "https://play.google.com/store/apps/details?id=com.app.globiz",
+        primary: true,
+      },
+    ],
+    gallery: shots("globiz", [620, 1102], [
+      ["GLOBIZ car category browser", "Browse by category"],
+      ["A Toyota Hilux listing with price, description and chat", "A listing, with chat and offers"],
+      ["Marketplace search results for land plots with filters and map view", "Search, filter and map view"],
+      ["Trending Now feed and a map of listings nearby", "Trending, and what is nearby"],
+      ["Browse Categories panel beside a vehicle listing and its map directions", "Categories, listings and directions"],
     ]),
   },
 
@@ -550,11 +653,3 @@ export const projects: Project[] = [
   },
 ];
 
-/* Shipped work with no artwork to show — listed, not faked with a blank card. */
-export const alsoShipped = [
-  {
-    title: "GLOBIZ",
-    note: "Marketplace app — buy, sell and manage products, on a reusable custom widget library",
-    tech: "Flutter · GetX · Firebase · Google Maps · FCM",
-  },
-];

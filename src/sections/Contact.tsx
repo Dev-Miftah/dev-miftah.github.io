@@ -4,7 +4,6 @@ import { Reveal } from "../ui/Reveal";
 
 const CHANNELS = [
   { label: "Email", value: profile.email, href: `mailto:${profile.email}` },
-  { label: "Phone & WhatsApp", value: profile.phone, href: `tel:${profile.phoneHref}` },
   { label: "LinkedIn", value: "in/dev-miftah", href: profile.links.linkedin },
   { label: "GitHub", value: "Dev-Miftah", href: profile.links.github },
 ];

@@ -6,7 +6,7 @@ const FACTS = [
   { label: "Based in", value: `${profile.location} · ${profile.timezone}` },
   { label: "Working", value: profile.availability },
   { label: "Currently", value: "Lead Flutter Developer at Anexa Soft" },
-  { label: "Open source", value: "Home Cams — macOS IP camera viewer" },
+  { label: "Open source", value: "Home Cams and OCR Scanner" },
 ];
 
 export function About() {

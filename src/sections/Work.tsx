@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 
-import { CATEGORY_LABEL, alsoShipped, projects, type Category, type Project } from "../data/projects";
+import { CATEGORY_LABEL, projects, type Category, type Project } from "../data/projects";
 import { Reveal } from "../ui/Reveal";
 import { SectionHeading } from "../ui/SectionHeading";
 import { TiltCard } from "../ui/TiltCard";
@@ -72,16 +72,6 @@ export function Work() {
             />
           ))}
         </div>
-
-        <Reveal className="panel mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 p-5 sm:p-6">
-          <span className="mono text-amber-400">Also shipped</span>
-          {alsoShipped.map((item) => (
-            <span key={item.title} className="text-[length:var(--step-sm)] text-muted">
-              <strong className="font-semibold text-paper">{item.title}</strong> — {item.note}{" "}
-              <span className="text-dim">({item.tech})</span>
-            </span>
-          ))}
-        </Reveal>
       </div>
 
       <ProjectDialog project={open} onClose={() => setOpen(null)} />

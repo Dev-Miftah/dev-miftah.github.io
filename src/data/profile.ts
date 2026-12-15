@@ -11,14 +11,13 @@ export const profile = {
   timezone: "UTC+6",
   availability: "Remote — flexible with US & EU hours",
   email: "miftahrahi24@gmail.com",
-  phone: "+880 1787 933242",
-  phoneHref: "+8801787933242",
   cv: "/Miftah-Uddin-Rahi-CV.pdf",
   photo: "/me.webp",
   links: {
     github: "https://github.com/Dev-Miftah",
     linkedin: "https://www.linkedin.com/in/dev-miftah",
     homeCams: "https://github.com/Dev-Miftah/home-cams",
+    ocrScanner: "https://github.com/Dev-Miftah/ocr-scanner",
   },
 } as const;
 
@@ -26,7 +25,7 @@ export const stats = [
   { value: "4+", unit: "yrs", label: "Building production Flutter apps" },
   { value: "20+", unit: "apps", label: "Live on the App Store & Google Play" },
   { value: "100%", unit: "JSS", label: "Job Success Score, Top Rated on Upwork" },
-  { value: "1", unit: "OSS", label: "Home Cams, a macOS app for live IP cameras" },
+  { value: "2", unit: "OSS", label: "Home Cams and OCR Scanner, open source on GitHub" },
 ] as const;
 
 /* Scrolls in the ticker under the hero — ordered for rhythm, not importance */
