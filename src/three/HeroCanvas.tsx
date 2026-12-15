@@ -38,9 +38,15 @@ export default function HeroCanvas({ tier, progress, input }: Props) {
     return () => document.removeEventListener("visibilitychange", onVisibility);
   }, []);
 
+  // Not a hit target: the hero section handles the dragging, and a canvas that
+  // takes pointer events gets Chrome's image context menu on right click —
+  // "Save image as…" offered over a decorative background.
   return (
-    <div ref={host} className="absolute inset-0" aria-hidden="true">
+    <div ref={host} className="pointer-events-none absolute inset-0" aria-hidden="true">
       <Canvas
+        /* r3f writes pointer-events:auto inline on its own container, which
+           re-enables the subtree the host just switched off. */
+        style={{ pointerEvents: "none" }}
         frameloop={running ? "always" : "never"}
         dpr={config.dpr}
         gl={{ antialias: false, alpha: true, powerPreference: "high-performance" }}
