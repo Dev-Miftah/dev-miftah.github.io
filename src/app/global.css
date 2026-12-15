@@ -18,6 +18,11 @@
   html {
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
+    /* `clip`, not `hidden`: it stops sideways panning without turning the root
+       into a scroll container, so fixed and sticky children keep working. A
+       rotating decoration that pokes a few px out of its box must never give a
+       phone a horizontal scroll to get lost in. */
+    overflow-x: clip;
   }
 
   /* Lenis drives the scroll on capable devices; native smooth is the fallback */
@@ -34,7 +39,6 @@
     font-synthesis-weight: none;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
   }
 
   img,

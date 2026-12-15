@@ -52,11 +52,14 @@ export function About() {
           </div>
 
           <Reveal delay={100} className="mx-auto w-full max-w-[22rem] lg:mx-0">
-            <div className="relative aspect-square">
+            {/* Clipped: the marker dot below rides a ring that spins, and its
+                bounding box sweeps a few px past this square all the way up to
+                the document — which is a horizontal scrollbar on a phone. */}
+            <div className="relative aspect-square overflow-hidden">
               {/* Two counter-rotating rings, so the portrait reads as part of the system */}
               <div
                 aria-hidden="true"
-                className="absolute inset-0 rounded-full border border-amber-400/25"
+                className="absolute inset-[2%] rounded-full border border-amber-400/25"
                 style={{ animation: "spin-slow 26s linear infinite" }}
               >
                 <span className="absolute top-0 left-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-amber-400 glow-amber" />
