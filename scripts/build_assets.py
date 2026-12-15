@@ -1,0 +1,92 @@
+#!/usr/bin/env python3
+"""Rebuilds public/work/** from the original full-size artwork.
+
+Sources live outside this repo (the Anexa Soft site and the EcoLogistik store
+assets), so this script is the record of where each image came from and how it
+was sized. Run it again whenever a source image changes:
+
+    python3 scripts/build_assets.py --anexa /path/to/anexa-soft --eco /path/to/eco
+"""
+import argparse, os, shutil
+from PIL import Image
+
+COVER_W = 1600        # 5:3 hero/card art
+SHOT_W = 620          # tall phone screenshots
+WIDE_W = 1400         # landscape web/dashboard screens
+
+# slug -> (cover source, [gallery sources], kind)
+ANEXA = {
+    "home-cams": ("home-cams/grid.jpg", [
+        "home-cams/welcome.jpg", "home-cams/add-camera.jpg", "home-cams/full-view.jpg",
+        "home-cams/night-filter.jpg", "home-cams/motion-zones.jpg", "home-cams/settings.jpg",
+    ], "wide"),
+    "pro-live": ("pro-live/cover.jpg", [f"pro-live/screen-{i}.jpg" for i in range(1, 9)], "phone"),
+    "streamdoing": ("streamdoing/cover.jpg", [f"streamdoing/screen-{i}.jpg" for i in range(1, 6)], "phone"),
+    "reallive-admin": ("reallive-admin-panel/cover.jpg",
+                       [f"reallive-admin-panel/screen-{i}.jpg" for i in range(1, 4)], "wide"),
+    "revexa": ("revexa-sales-dashboard/cover.jpg",
+               [f"revexa-sales-dashboard/screen-{i}.jpg" for i in (1, 2)], "wide"),
+    "healio": ("healio-health-dashboard/cover.jpg",
+               [f"healio-health-dashboard/screen-{i}.jpg" for i in (1, 2)], "wide"),
+    "sanchay": ("sanchay-wallet-app-ui/screen-1.jpg", ["sanchay-wallet-app-ui/screen-2.jpg"], "wide"),
+    "kenakata": ("kenakata-ecommerce/screen-1.jpg", ["kenakata-ecommerce/screen-2.jpg"], "wide"),
+    "pathshala": ("pathshala-learning-platform/screen-1.jpg",
+                  ["pathshala-learning-platform/screen-2.jpg"], "wide"),
+    "karmi": ("karmi-hr-payroll/screen-1.jpg", ["karmi-hr-payroll/screen-2.jpg"], "wide"),
+    "bikri": ("bikri-pos-inventory/screen-1.jpg", ["bikri-pos-inventory/screen-2.jpg"], "wide"),
+    "daktardesk": ("daktardesk-clinic-management/screen-1.jpg",
+                   ["daktardesk-clinic-management/screen-2.jpg"], "wide"),
+}
+
+ICONS = {"pro-live": "pro-live/icon.png", "streamdoing": "streamdoing/icon.png",
+         "home-cams": "home-cams/icon.png"}
+
+
+def emit(src, dst, width, quality=80):
+    im = Image.open(src).convert("RGB")
+    if im.width > width:
+        im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
+    im.save(dst, "WEBP", quality=quality, method=6)
+    return os.path.getsize(dst)
+
+
+def emit_icon(src, dst, size=192):
+    im = Image.open(src).convert("RGBA").resize((size, size), Image.LANCZOS)
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
+    im.save(dst, "WEBP", quality=90, method=6)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--anexa", required=True, help="anexa-soft checkout root")
+    ap.add_argument("--eco", required=True, help="folder holding EcoLogistik cover.jpg, icon.png, screens/")
+    ap.add_argument("--out", default=os.path.join(os.path.dirname(__file__), "..", "public", "work"))
+    a = ap.parse_args()
+
+    base = os.path.join(a.anexa, "public", "images", "projects")
+    out = os.path.abspath(a.out)
+    if os.path.isdir(out):
+        shutil.rmtree(out)
+
+    total = 0
+    for slug, (cover, shots, kind) in ANEXA.items():
+        total += emit(os.path.join(base, cover), f"{out}/{slug}/cover.webp", COVER_W)
+        w = SHOT_W if kind == "phone" else WIDE_W
+        for i, s in enumerate(shots, 1):
+            total += emit(os.path.join(base, s), f"{out}/{slug}/shot-{i}.webp", w)
+        if slug in ICONS:
+            emit_icon(os.path.join(base, ICONS[slug]), f"{out}/{slug}/icon.webp")
+        print(f"  {slug}: 1 cover + {len(shots)} shots")
+
+    total += emit(os.path.join(a.eco, "cover.jpg"), f"{out}/ecologistik/cover.webp", COVER_W)
+    for i in range(8):
+        total += emit(os.path.join(a.eco, "screens", f"shot-{i}.png"),
+                      f"{out}/ecologistik/shot-{i + 1}.webp", SHOT_W)
+    emit_icon(os.path.join(a.eco, "icon.png"), f"{out}/ecologistik/icon.webp")
+    print(f"  ecologistik: 1 cover + 8 shots")
+    print(f"total {total / 1024 / 1024:.2f} MB in {out}")
+
+
+if __name__ == "__main__":
+    main()

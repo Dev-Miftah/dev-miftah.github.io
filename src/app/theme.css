@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+/* ── Design tokens ───────────────────────────────────────────────────────── */
+@theme {
+  /* Surfaces: near-black, warmed very slightly so amber sits on it naturally */
+  --color-ink-950: #04050a;
+  --color-ink-900: #070910;
+  --color-ink-850: #0a0d17;
+  --color-ink-800: #0e121f;
+  --color-ink-700: #151a2b;
+  --color-ink-600: #1d2438;
+
+  /* Primary accent, taken from the amber in the portrait and the CV */
+  --color-amber-200: #ffe9a8;
+  --color-amber-300: #ffd866;
+  --color-amber-400: #ffc72c;
+  --color-amber-500: #f5a300;
+  --color-amber-600: #c47c00;
+
+  /* Secondary, used only for code, live indicators and the cool end of the 3D ramp */
+  --color-cyan-300: #7fe9ff;
+  --color-cyan-400: #3ddcff;
+  --color-cyan-500: #14b8d4;
+
+  --color-paper: #e9edf5;
+  --color-muted: #949fb5;
+  --color-dim: #7a8599;
+
+  --font-display: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, monospace;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --breakpoint-xs: 26rem;
+}
+
+/* Values Tailwind has no token slot for */
+:root {
+  --line: color-mix(in oklab, var(--color-paper) 10%, transparent);
+  --line-strong: color-mix(in oklab, var(--color-paper) 18%, transparent);
+  --glow-amber: color-mix(in oklab, var(--color-amber-400) 30%, transparent);
+
+  /* Fluid scale: every section reads the same from 360px to 2560px */
+  --step-xs: clamp(0.78rem, 0.74rem + 0.18vw, 0.88rem);
+  --step-sm: clamp(0.88rem, 0.84rem + 0.2vw, 1rem);
+  --step-md: clamp(1rem, 0.94rem + 0.3vw, 1.18rem);
+  --step-lg: clamp(1.3rem, 1.15rem + 0.75vw, 1.85rem);
+  --step-xl: clamp(1.9rem, 1.5rem + 2vw, 3.1rem);
+  --step-2xl: clamp(2.6rem, 1.6rem + 4.6vw, 6.2rem);
+  --step-3xl: clamp(3.2rem, 1.5rem + 7.4vw, 9rem);
+
+  --gutter: clamp(1.15rem, 0.6rem + 2.6vw, 4rem);
+  --section-y: clamp(4.5rem, 3rem + 7vw, 9.5rem);
+  --shell: 80rem;
+}

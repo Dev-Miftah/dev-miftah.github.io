@@ -1,59 +1,49 @@
-<!DOCTYPE html>
-<html>
-<head>
-  <!--
-    If you are serving your web app in a path other than the root, change the
-    href value below to reflect the base path you are serving from.
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#05060a" />
 
-    The path provided below has to start and end with a slash "/" in order for
-    it to work correctly.
+    <title>Miftah Uddin Rahi — Lead Flutter Developer</title>
+    <meta
+      name="description"
+      content="Lead Flutter developer building live streaming, real-time and cross-platform apps. 20+ apps shipped to the App Store and Google Play, Top Rated on Upwork."
+    />
+    <link rel="canonical" href="https://dev-miftah.github.io/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
 
-    For more details:
-    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+    <meta property="og:type" content="profile" />
+    <meta property="og:url" content="https://dev-miftah.github.io/" />
+    <meta property="og:title" content="Miftah Uddin Rahi — Lead Flutter Developer" />
+    <meta
+      property="og:description"
+      content="Live streaming, real-time and cross-platform apps in Flutter. 20+ apps on the App Store and Google Play."
+    />
+    <meta property="og:image" content="https://dev-miftah.github.io/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
 
-    This is a placeholder for base href that will be replaced by the value of
-    the `--base-href` argument provided to `flutter build`.
-  -->
-  <base href="/">
-
-  <meta charset="UTF-8">
-  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="A new Flutter project.">
-
-  <!-- iOS meta tags & icons -->
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="protfolio_website_1">
-  <link rel="apple-touch-icon" href="icons/Icon-192.png">
-
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="favicon.png"/>
-
-  <title>protfolio_website_1</title>
-  <link rel="manifest" href="manifest.json">
-
-  <script>
-    // The value below is injected by flutter build, do not touch.
-    var serviceWorkerVersion = "3292309841";
-  </script>
-  <!-- This script adds the flutter initialization JS code -->
-  <script src="flutter.js" defer></script>
-</head>
-<body>
-  <script>
-    window.addEventListener('load', function(ev) {
-      // Download main.dart.js
-      _flutter.loader.loadEntrypoint({
-        serviceWorker: {
-          serviceWorkerVersion: serviceWorkerVersion,
-        },
-        onEntrypointLoaded: function(engineInitializer) {
-          engineInitializer.initializeEngine().then(function(appRunner) {
-            appRunner.runApp();
-          });
-        }
-      });
-    });
-  </script>
-</body>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Miftah Uddin Rahi",
+        "jobTitle": "Lead Flutter Developer",
+        "email": "mailto:miftahrahi24@gmail.com",
+        "url": "https://dev-miftah.github.io/",
+        "image": "https://dev-miftah.github.io/me.webp",
+        "address": { "@type": "PostalAddress", "addressLocality": "Sylhet", "addressCountry": "BD" },
+        "sameAs": [
+          "https://github.com/Dev-Miftah",
+          "https://www.linkedin.com/in/dev-miftah"
+        ],
+        "knowsAbout": ["Flutter", "Dart", "iOS", "Android", "Live streaming", "WebRTC", "Firebase"]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>
