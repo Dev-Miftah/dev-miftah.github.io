@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 
 import { profile } from "../data/profile";
+import { navClick } from "../lib/scroll";
 import { useScrollLock } from "../hooks/use-scroll-lock";
 
 const LINKS = [
@@ -54,6 +55,7 @@ export function Nav() {
     <>
       <a
         href="#work"
+        onClick={navClick("work")}
         className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[80] focus:rounded-full focus:bg-amber-400 focus:px-5 focus:py-2 focus:font-semibold focus:text-ink-950"
       >
         Skip to work
@@ -65,7 +67,7 @@ export function Nav() {
         }`}
       >
         <nav className="shell flex h-16 items-center justify-between gap-6 sm:h-[4.5rem]">
-          <a href="#top" className="group flex items-center gap-2.5" aria-label="Back to top">
+          <a href="#top" onClick={navClick("top")} className="group flex items-center gap-2.5" aria-label="Back to top">
             <span className="relative grid h-9 w-9 place-items-center rounded-xl border border-amber-400/35 bg-amber-400/10 font-display text-base font-bold text-amber-400 transition-colors group-hover:bg-amber-400/20">
               M
             </span>
@@ -79,6 +81,7 @@ export function Nav() {
               <li key={l.id}>
                 <a
                   href={`#${l.id}`}
+                  onClick={navClick(l.id)}
                   aria-current={active === l.id ? "true" : undefined}
                   className={`rounded-full px-3.5 py-2 text-[length:var(--step-sm)] transition-colors ${
                     active === l.id ? "text-amber-400" : "text-muted hover:text-paper"
@@ -131,7 +134,10 @@ export function Nav() {
             <a
               key={l.id}
               href={`#${l.id}`}
-              onClick={() => setOpen(false)}
+              onClick={(e) => {
+                navClick(l.id)(e);
+                setOpen(false);
+              }}
               style={{ transitionDelay: `${i * 45}ms` }}
               className="display border-b border-white/[0.07] py-4 text-[length:var(--step-lg)] text-paper transition-colors hover:text-amber-400"
             >

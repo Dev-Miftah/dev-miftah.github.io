@@ -1,4 +1,5 @@
 import { profile } from "../data/profile";
+import { scrollToId } from "../lib/scroll";
 
 const YEAR = new Date().getFullYear();
 
@@ -22,12 +23,13 @@ export function Footer() {
           </a>
         </p>
 
-        <a
-          href="#top"
+        <button
+          type="button"
+          onClick={() => scrollToId("top")}
           className="mono inline-flex w-fit items-center gap-2 text-dim transition-colors hover:text-amber-400"
         >
           Back to top ↑
-        </a>
+        </button>
       </div>
     </footer>
   );

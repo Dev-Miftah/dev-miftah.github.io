@@ -66,6 +66,8 @@ function Dialog({ project, onClose }: { project: Project; onClose: () => void })
 
   return (
     <div
+      /* Lenis swallows wheel events page-wide; this opts the dialog out of it. */
+      data-lenis-prevent
       className="fixed inset-0 z-[70] flex items-start justify-center overflow-y-auto overscroll-contain bg-ink-950/80 p-0 backdrop-blur-md sm:p-6"
       role="dialog"
       aria-modal="true"

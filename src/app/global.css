@@ -101,6 +101,7 @@
   .section {
     position: relative;
     padding-block: var(--section-y);
+    scroll-margin-top: 4.5rem;
   }
 
   /* ── Type ────────────────────────────────────────────────────────────── */

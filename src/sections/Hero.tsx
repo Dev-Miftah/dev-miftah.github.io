@@ -3,6 +3,7 @@ import { Suspense, lazy, useEffect, useRef, useState } from "react";
 import { profile, stats } from "../data/profile";
 import { detectTier, type Tier } from "../lib/device";
 import { Magnetic } from "../ui/Magnetic";
+import { navClick } from "../lib/scroll";
 
 const HeroCanvas = lazy(() => import("../three/HeroCanvas"));
 
@@ -102,7 +103,7 @@ export function Hero() {
 
         <div className="mt-8 flex flex-wrap items-center gap-3">
           <Magnetic>
-            <a href="#work" className="btn btn-primary">
+            <a href="#work" onClick={navClick("work")} className="btn btn-primary">
               See the work
               <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <path
@@ -123,7 +124,7 @@ export function Hero() {
           </Magnetic>
 
           <Magnetic>
-            <a href="#contact" className="btn btn-ghost">
+            <a href="#contact" onClick={navClick("contact")} className="btn btn-ghost">
               Get in touch
             </a>
           </Magnetic>
@@ -145,6 +146,7 @@ export function Hero() {
       <div className="absolute inset-x-0 bottom-5 z-10 hidden justify-center lg:flex">
         <a
           href="#work"
+          onClick={navClick("work")}
           aria-hidden="true"
           tabIndex={-1}
           className="mono text-dim transition-colors hover:text-amber-400"

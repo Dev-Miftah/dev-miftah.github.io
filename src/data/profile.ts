@@ -25,7 +25,7 @@ export const stats = [
   { value: "4+", unit: "yrs", label: "Building production Flutter apps" },
   { value: "20+", unit: "apps", label: "Live on the App Store & Google Play" },
   { value: "100%", unit: "JSS", label: "Job Success Score, Top Rated on Upwork" },
-  { value: "2", unit: "OSS", label: "Home Cams and OCR Scanner, open source on GitHub" },
+  { value: "7", unit: "OSS", label: "Projects open source on GitHub, led by Home Cams and OCR Scanner" },
 ] as const;
 
 /* Scrolls in the ticker under the hero — ordered for rhythm, not importance */

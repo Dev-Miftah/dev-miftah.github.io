@@ -20,8 +20,8 @@ export function Skills() {
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {skillGroups.map((group, i) => (
-            <Reveal key={group.id} delay={i * 70}>
-              <TiltCard max={5}>
+            <Reveal key={group.id} delay={i * 70} className="h-full">
+              <TiltCard max={5} className="h-full">
                 <article className="panel tilt-glow h-full overflow-hidden p-6 sm:p-7">
                   <span className="mono text-dim">0{i + 1}</span>
 
