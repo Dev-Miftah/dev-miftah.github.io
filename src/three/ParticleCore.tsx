@@ -42,10 +42,28 @@ export function ParticleCore({ count, progress, input }: Props) {
   const baseSpin = useRef(0);
   const TILT = 0.34;
   const width = useThree((s) => s.size.width);
+  const viewport = useThree((s) => s.viewport);
 
-  // On wide screens the whole system slides right, leaving the headline clean space
-  const offsetX = width >= 1536 ? 3.5 : width >= 1280 ? 3.2 : width >= 1024 ? 2.4 : 0;
-  const baseScale = width >= 1024 ? 0.82 : 0.9;
+  /*
+   * How far right the globe can sit is not a CSS-pixel question. The camera
+   * shows a fixed slice of world height whatever the canvas is, and the width
+   * of that slice is height × aspect — so on a wide, short window there are
+   * fewer world units across than the layout suggests, and a hardcoded offset
+   * pushes the globe off the edge. Measure the frame and place it in there.
+   */
+  const halfW = viewport.width / 2;
+  const halfH = viewport.height / 2;
+  const narrow = width < 1024;
+
+  // The body and its rim. Rings and the outer halo may run off frame — that
+  // reads as a system continuing past the edge — but the body may not.
+  const CORE_R = 2.34;
+
+  const fit = Math.min(1, (Math.min(halfW, halfH) * 0.86) / CORE_R);
+  const baseScale = (narrow ? 0.9 : 0.82) * fit;
+  const offsetX = narrow
+    ? 0
+    : Math.min(halfW * 0.46, Math.max(0, halfW - CORE_R * baseScale - 0.3));
 
   // ── Points ────────────────────────────────────────────────────────────────
   const geometry = useMemo(() => {
