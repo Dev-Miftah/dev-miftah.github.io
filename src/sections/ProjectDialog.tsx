@@ -89,7 +89,8 @@ function Dialog({ project, onClose }: { project: Project; onClose: () => void })
                 alt=""
                 width={192}
                 height={192}
-                className="h-11 w-11 shrink-0 rounded-xl border border-white/12"
+                draggable={false}
+                className="shielded h-11 w-11 shrink-0 rounded-xl border border-white/12"
               />
             )}
             <div className="min-w-0">
@@ -153,8 +154,11 @@ function Dialog({ project, onClose }: { project: Project; onClose: () => void })
                 height={current.height}
                 loading="lazy"
                 decoding="async"
+                draggable={false}
                 className={
-                  isPhone ? "max-h-[62vh] w-auto rounded-xl" : "aspect-[5/3] w-full object-cover object-top"
+                  isPhone
+                    ? "shielded max-h-[62vh] w-auto rounded-xl"
+                    : "shielded aspect-[5/3] w-full object-cover object-top"
                 }
                 style={{ animation: "fade-in .35s ease both" }}
               />
@@ -193,7 +197,8 @@ function Dialog({ project, onClose }: { project: Project; onClose: () => void })
                       alt=""
                       loading="lazy"
                       decoding="async"
-                      className="h-full w-full object-cover object-top"
+                      draggable={false}
+                      className="shielded h-full w-full object-cover object-top"
                     />
                   </button>
                 ))}

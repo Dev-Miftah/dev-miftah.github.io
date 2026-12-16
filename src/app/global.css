@@ -108,6 +108,22 @@
     scroll-margin-top: 4.5rem;
   }
 
+  /* ── Artwork ─────────────────────────────────────────────────────────── */
+  /*
+   * Right-clicking an <img> gets Chrome's image menu: "Save image as…",
+   * "Copy image". Taking the image out of the hit test hands the click to the
+   * card underneath, so the ordinary page menu comes up instead, and the image
+   * cannot be dragged out either. Deterrence, not protection — the files are
+   * still plain URLs the network tab will hand over.
+   */
+  .shielded {
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-user-drag: none;
+    -webkit-touch-callout: none;
+  }
+
   /* ── Hero interaction ────────────────────────────────────────────────── */
   .hero-stage {
     cursor: grab;

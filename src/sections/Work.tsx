@@ -102,7 +102,8 @@ function Card({ project, index, wide, onOpen }: CardProps) {
                 height={project.cover.height}
                 loading={index < 3 ? "eager" : "lazy"}
                 decoding="async"
-                className="h-full w-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.04]"
+                draggable={false}
+                className="shielded h-full w-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.04]"
               />
 
               <div
@@ -122,7 +123,8 @@ function Card({ project, index, wide, onOpen }: CardProps) {
                   height={192}
                   loading="lazy"
                   decoding="async"
-                  className="absolute bottom-3 left-3 h-10 w-10 rounded-xl border border-white/15 shadow-lg sm:h-12 sm:w-12"
+                  draggable={false}
+                  className="shielded absolute bottom-3 left-3 h-10 w-10 rounded-xl border border-white/15 shadow-lg sm:h-12 sm:w-12"
                 />
               )}
             </div>
