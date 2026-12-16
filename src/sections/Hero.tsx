@@ -70,6 +70,13 @@ export function Hero() {
 
     const onDown = (e: PointerEvent) => {
       if (e.button !== 0) return;
+
+      // A press on a link or button belongs to it, not to the globe
+      if ((e.target as HTMLElement | null)?.closest("a, button, input, textarea, select")) return;
+
+      // Stops the browser starting a selection or an image drag from here
+      e.preventDefault();
+
       id = e.pointerId;
       lastX = e.clientX;
       lastY = e.clientY;

@@ -112,6 +112,10 @@
   .hero-stage {
     cursor: grab;
     touch-action: pan-y;
+    /* Dragging the globe would otherwise sweep a text selection across the
+       headline — selection follows the drag, whatever pointer-events says. */
+    user-select: none;
+    -webkit-user-select: none;
   }
 
   .hero-stage[data-grabbing] {
