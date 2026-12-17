@@ -17,6 +17,7 @@ export const skillGroups: SkillGroup[] = [
       "iOS",
       "Android",
       "macOS desktop",
+      "Windows desktop",
       "Platform channels (Swift)",
       "Responsive & custom UI",
       "Animations",

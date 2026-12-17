@@ -38,7 +38,7 @@ export function Work() {
               Shipped apps, <span className="text-gradient">not mockups.</span>
             </>
           }
-          lede="Live streaming platforms, a logistics app running in Germany, an open-source macOS camera viewer, and the dashboards behind them."
+          lede="Live streaming platforms, a logistics app running in Germany, an open-source camera viewer on five platforms, and the dashboards behind them."
         />
 
         <div className="mb-8 flex flex-wrap gap-2" role="tablist" aria-label="Filter work by type">

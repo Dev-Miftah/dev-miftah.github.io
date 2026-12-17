@@ -61,15 +61,15 @@ export const projects: Project[] = [
   {
     slug: "home-cams",
     title: "Home Cams",
-    name: "macOS IP Camera Viewer",
+    name: "IP Camera Viewer",
     tagline:
-      "A free, open-source macOS app that keeps IP cameras live with no time limits, no subscription and no cloud in between.",
+      "A free, open-source app that keeps IP cameras live on Mac, Windows, Android and iPhone — no time limits, no subscription and no cloud in between.",
     summary:
-      "Camera makers cut live view after a few minutes and push you to a paid cloud plan. Home Cams plays each camera's own RTSP stream over the local network instead, so live view lasts as long as the window is open — with a GPU night filter, motion zones that tell people from leaves, and streams that heal themselves.",
+      "Camera makers cut live view after a few minutes and push you to a paid cloud plan. Home Cams plays each camera's own RTSP stream over the local network instead, so live view lasts as long as the window is open — with a GPU night filter, motion zones that tell people from leaves, and streams that heal themselves. Version 2 took the whole thing cross-platform: every feature on every platform, from one Flutter codebase.",
     category: "app",
     feature: true,
     accent: "#4FC3F7",
-    cover: cover("home-cams", "Home Cams on macOS showing four live cameras in a grid", 1280, 768),
+    cover: cover("home-cams", "Home Cams showing four live cameras in a grid", 1280, 768),
     icon: "/work/home-cams/icon.webp",
     tech: [
       "Flutter",
@@ -77,6 +77,7 @@ export const projects: Project[] = [
       "media_kit (libmpv, FFmpeg)",
       "GLSL shaders",
       "Apple Vision",
+      "TensorFlow Lite",
       "Swift platform channels",
       "RTSP",
       "ONVIF",
@@ -86,31 +87,39 @@ export const projects: Project[] = [
     facts: [
       { label: "Type", value: "Open-source product" },
       { label: "Role", value: "Design, development, testing, release" },
-      { label: "Platform", value: "macOS 12 Monterey or later" },
-      { label: "Release", value: "v1.0.3 · December 2026" },
+      { label: "Platform", value: "macOS, Windows, Android, iPhone & iPad" },
+      { label: "Release", value: "v2.0.0 · December 2026" },
       { label: "Licence", value: "MIT" },
     ],
     highlights: [
+      "One Flutter codebase on five platforms, with no feature held back on any of them — the v2 release added Windows, Android, iPhone and iPad to the Mac app.",
       "Low-latency RTSP pipeline on media_kit — only the camera in full view streams HD, which keeps CPU use down.",
       "Night filter written as a GLSL shader on the GPU, switched on automatically when infrared frames are detected.",
-      "Motion engine in a Dart isolate at 4 fps per camera: background model, blob tracking, gust and flash rejection.",
+      "Motion engine in a Dart isolate: background model, blob tracking, gust and flash rejection, and tracking that keeps up when a slower device drops the frame rate.",
+      "Person detection on two stacks behind one interface — Apple Vision through a Swift platform channel, and a bundled EfficientDet-Lite0 model on TensorFlow Lite for Windows and Android.",
       "ONVIF WS-Discovery with WS-Security, raw-socket RTSP probing with Digest auth, and Hikvision SADP, all built in-house.",
-      "Apple Vision person detection over a Swift platform channel, so a swaying branch never raises an alert.",
+      "A touch layout for phones and tablets: cameras in a scrolling list, hold to reorder, settings as a bottom sheet, swipe between cameras, and Android's Back gesture unwinding the stack a step at a time.",
       "Streams recover on their own after freezes, Wi-Fi drops, IP changes or corrupted frames, and fall back HD → SD.",
-      "Unit and end-to-end tests run against a fake RTSP/ONVIF camera in GitHub Actions CI.",
+      "End-to-end tests run against a fake RTSP/ONVIF camera on macOS, Windows, the Android emulator and the iOS simulator in CI.",
     ],
     links: [
       { label: "View on GitHub", href: "https://github.com/Dev-Miftah/home-cams", primary: true },
-      { label: "Download for macOS", href: "https://github.com/Dev-Miftah/home-cams/releases/latest" },
+      { label: "Download", href: "https://github.com/Dev-Miftah/home-cams/releases/latest" },
     ],
-    gallery: shots("home-cams", [1280, 768], [
-      ["Home Cams welcome screen with add and discover buttons", "First launch — add a camera or let the app find them"],
-      ["Brand picker listing EZVIZ, Hikvision, Dahua, Reolink and TP-Link Tapo", "Presets for eight brands, plus any RTSP camera"],
-      ["One camera in full view in HD with playback controls", "Full view in HD with quick controls"],
-      ["Night vision frame split: unfiltered left, Strong night filter right", "The GPU night filter: original and Strong"],
-      ["Motion zones drawn over a street: an area box and a crossing strip", "Motion zones — area boxes and crossing strips"],
-      ["Per-camera settings for login, night filter, motion and sound", "Per-camera settings"],
-    ]),
+    gallery: [
+      ...shots("home-cams", [1280, 768], [
+        ["Home Cams welcome screen with add and discover buttons", "First launch — add a camera or let the app find them"],
+        ["Brand picker listing EZVIZ, Hikvision, Dahua, Reolink and TP-Link Tapo", "Presets for eight brands, plus any RTSP camera"],
+        ["One camera in full view in HD with playback controls", "Full view in HD with quick controls"],
+        ["Night vision frame split: unfiltered left, Strong night filter right", "The GPU night filter: original and Strong"],
+        ["Motion zones drawn over a street: an area box and a crossing strip", "Motion zones — area boxes and crossing strips"],
+        ["Per-camera settings for login, night filter, motion and sound", "Per-camera settings"],
+      ]),
+      // v2 shots, in the order the platforms arrived
+      { src: "/work/home-cams/shot-7.webp", alt: "Four cameras in a grid in the Windows app", caption: "The same grid on Windows 10 and 11", width: 1028, height: 749 },
+      { src: "/work/home-cams/shot-8.webp", alt: "Cameras in a scrolling list on an Android phone", caption: "On a phone the cameras scroll in a list", width: 540, height: 1200 },
+      { src: "/work/home-cams/shot-9.webp", alt: "Camera settings open as a bottom sheet on iPhone", caption: "Settings as a bottom sheet on iPhone and iPad", width: 540, height: 1174 },
+    ],
   },
 
   // ── OCR Scanner ─────────────────────────────────────────────────────────

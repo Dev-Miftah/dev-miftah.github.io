@@ -47,6 +47,17 @@ ANEXA = {
                    ["daktardesk-clinic-management/screen-2.jpg"], "wide"),
 }
 
+# Shots the Anexa Soft checkout does not carry. Home Cams 2.0 added Windows,
+# Android and iPhone builds, and those screenshots live in the app's own repo:
+# github.com/Dev-Miftah/home-cams/tree/main/docs/images
+APPEND = {
+    "home-cams": ("homecams", [
+        ("windows-grid.jpg", "wide"),
+        ("android-list.jpg", "phone"),
+        ("iphone-settings.jpg", "phone"),
+    ]),
+}
+
 ANEXA_ICONS = {"pro-live": "pro-live/icon.png", "streamdoing": "streamdoing/icon.png",
                "home-cams": "home-cams/icon.png"}
 
@@ -96,9 +107,15 @@ def main():
         w = SHOT_W if kind == "phone" else WIDE_W
         for i, s in enumerate(shots, 1):
             total += emit(os.path.join(base, s), f"{out}/{slug}/shot-{i}.webp", w)
+
+        folder, extra_shots = APPEND.get(slug, (None, []))
+        for i, (f, k) in enumerate(extra_shots, len(shots) + 1):
+            src = os.path.join(a.extra, folder, f)
+            total += emit(src, f"{out}/{slug}/shot-{i}.webp", SHOT_W if k == "phone" else WIDE_W)
+
         if slug in ANEXA_ICONS:
             emit_icon(os.path.join(base, ANEXA_ICONS[slug]), f"{out}/{slug}/icon.webp")
-        print(f"  {slug}: 1 cover + {len(shots)} shots")
+        print(f"  {slug}: 1 cover + {len(shots) + len(extra_shots)} shots")
 
     for slug, (folder, cover, shots, kind) in EXTRA.items():
         src = os.path.join(a.extra, folder)
