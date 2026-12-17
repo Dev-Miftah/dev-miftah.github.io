@@ -4,14 +4,19 @@
 Sources live outside this repo, so this script is the record of where each
 image came from and how it was sized. Run it again whenever a source changes:
 
-    python3 scripts/build_assets.py --anexa ../../agency/anexa-soft --extra /path/to/extra
+    python3 scripts/build_assets.py \
+        --anexa ~/workspace/agency/anexa-soft \
+        --extra ~/workspace/personal/portfolio-art-sources
 
 `--extra` is a folder holding the artwork that does not come from the Anexa Soft
-site, one subfolder per project:
+site, one subfolder per project. It is the only copy of that art — nothing below
+is recoverable from this repo, since what ships here is downscaled and
+watermarked:
 
-    extra/eco/      cover.jpg, icon.png, screens/shot-0..7.png   (make_eco_cover.py)
-    extra/globiz/   cover.jpg, icon.png, raw/shot-0..4.png       (make_globiz_cover.py)
-    extra/ocr/      icon.png, raw/{hero,home,crop,...}.png       (github.com/Dev-Miftah/ocr-scanner)
+    eco/        cover.jpg, icon.png, screens/shot-0..7.png   (make_eco_cover.py)
+    globiz/     cover.jpg, icon.png, raw/shot-0..4.png       (make_globiz_cover.py)
+    ocr/        icon.png, raw/{hero,home,crop,...}.png       (github.com/Dev-Miftah/ocr-scanner)
+    homecams/   windows-grid.jpg, android-list.jpg, iphone-settings.jpg
 """
 import argparse
 import os
