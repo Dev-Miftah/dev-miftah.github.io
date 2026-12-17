@@ -17,11 +17,19 @@ import argparse
 import os
 import shutil
 
-from PIL import Image
+from _font import inter
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-COVER_W = 1600        # 5:3 hero/card art
-SHOT_W = 620          # tall phone screenshots
-WIDE_W = 1400         # landscape web/dashboard screens
+# Sized at roughly 1.5x the largest box each image is ever drawn in, which is
+# enough for a retina panel and leaves a copied file too small to reuse at any
+# real size. The widest a cover is ever shown is the 2-column feature card,
+# ~790px at the 80rem shell; gallery art tops out at the 64rem dialog.
+COVER_W = 1280        # 5:3 hero/card art
+SHOT_W = 560          # tall phone screenshots
+WIDE_W = 1200         # landscape web/dashboard screens
+
+MARK = "dev-miftah.github.io"
+FRAME = 5 / 3        # aspect of the card and dialog art frame
 
 # slug -> (cover source, [gallery sources], kind)
 ANEXA = {
@@ -73,10 +81,68 @@ EXTRA = {
 }
 
 
-def emit(src, dst, width, quality=80):
+def _mark_font(size):
+    f = ImageFont.truetype(inter(), size)
+    try:
+        f.set_variation_by_name("SemiBold")
+    except OSError:
+        pass
+    return f
+
+
+def _safe_inset(w, h):
+    """How far the 5:3 art frame crops into a landscape shot.
+
+    Work.tsx and ProjectDialog.tsx draw any landscape image with object-cover and
+    object-top in a 5:3 box, so its sides or its base are cut off on the page. The
+    mark is pushed inside that line, otherwise it survives in the file but shows up
+    half-sliced on the site. Portrait shots are drawn whole and need no inset.
+    """
+    if h > w:
+        return 0, 0
+    ar = w / h
+    if ar > FRAME:
+        return round(w * (1 - FRAME / ar) / 2), 0
+    return 0, round(h * (1 - ar / FRAME))
+
+
+def watermark(im):
+    """Burns the domain into the pixels — a CSS overlay does not survive a download.
+
+    Ink colour flips against the corner it lands on, with a blurred halo of the
+    opposite tone behind the glyphs; a fixed white mark vanishes on the light
+    app screenshots and shouts on the dark ones.
+    """
+    w, h = im.size
+    size = max(14, round(w * 0.021))
+    pad = max(10, round(w * 0.018))
+    dx, dy = _safe_inset(w, h)
+    x, y = w - pad - dx, h - pad - dy
+
+    box = (max(0, x - round(size * 11)), max(0, y - size * 2), x, y)
+    light_bg = sum(im.crop(box).convert("L").resize((1, 1), Image.BOX).getdata()) > 135
+    ink = (16, 18, 24, 150) if light_bg else (255, 255, 255, 140)
+    glow = (255, 255, 255) if light_bg else (0, 0, 0)
+
+    text = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    ImageDraw.Draw(text).text((x, y), MARK, font=_mark_font(size), fill=ink, anchor="rd")
+
+    halo = text.getchannel("A").filter(ImageFilter.GaussianBlur(size * 0.3))
+    halo = halo.point(lambda v: min(255, int(v * 1.9)))
+    shadow = Image.merge("RGBA", tuple(Image.new("L", im.size, c) for c in glow) + (halo,))
+
+    im = im.convert("RGBA")
+    im.alpha_composite(shadow)
+    im.alpha_composite(text)
+    return im.convert("RGB")
+
+
+def emit(src, dst, width, quality=80, mark=True):
     im = Image.open(src).convert("RGB")
     if im.width > width:
         im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
+    if mark:
+        im = watermark(im)
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     im.save(dst, "WEBP", quality=quality, method=6)
     return os.path.getsize(dst)

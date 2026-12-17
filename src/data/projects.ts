@@ -36,7 +36,7 @@ export const CATEGORY_LABEL: Record<Category | "all", string> = {
 };
 
 /* Covers are all 5:3; shot dimensions vary per project, so each set declares its own. */
-const cover = (slug: string, alt: string, width = 1600, height = 960) => ({
+const cover = (slug: string, alt: string, width = 1280, height = 768) => ({
   src: `/work/${slug}/cover.webp`,
   alt,
   width,
@@ -107,7 +107,7 @@ export const projects: Project[] = [
       { label: "Download", href: "https://github.com/Dev-Miftah/home-cams/releases/latest" },
     ],
     gallery: [
-      ...shots("home-cams", [1280, 768], [
+      ...shots("home-cams", [1200, 720], [
         ["Home Cams welcome screen with add and discover buttons", "First launch — add a camera or let the app find them"],
         ["Brand picker listing EZVIZ, Hikvision, Dahua, Reolink and TP-Link Tapo", "Presets for eight brands, plus any RTSP camera"],
         ["One camera in full view in HD with playback controls", "Full view in HD with quick controls"],
@@ -134,7 +134,7 @@ export const projects: Project[] = [
     category: "app",
     feature: true,
     accent: "#2E5BFF",
-    cover: cover("ocr-scanner", "OCR Scanner: corner adjust, the home screen, and a receipt with word boxes", 1600, 976),
+    cover: cover("ocr-scanner", "OCR Scanner: corner adjust, the home screen, and a receipt with word boxes", 1280, 781),
     icon: "/work/ocr-scanner/icon.webp",
     tech: [
       "Flutter",
@@ -276,7 +276,7 @@ export const projects: Project[] = [
         primary: true,
       },
     ],
-    gallery: shots("pro-live", [620, 1377], [
+    gallery: shots("pro-live", [560, 1244], [
       ["Pro Live home feed with All, Following, PK and Party tabs over live tiles", "Home feed — every live format in one scroll"],
       ["Host profile with coins, diamonds, level, VIP and store entries", "Host profile and wallet"],
       ["Start Live screen with a title field and video or audio choice", "One screen to go live"],
@@ -323,7 +323,7 @@ export const projects: Project[] = [
         primary: true,
       },
     ],
-    gallery: shots("streamdoing", [620, 1344], [
+    gallery: shots("streamdoing", [560, 1214], [
       ["Trending lives feed with video call tiles", "Trending lives"],
       ["Real-time chat layered over a live video stream", "Real-time chat over video"],
       ["Party rooms list with room names and member counts", "Audio party rooms"],
@@ -368,7 +368,7 @@ export const projects: Project[] = [
         primary: true,
       },
     ],
-    gallery: shots("globiz", [620, 1102], [
+    gallery: shots("globiz", [560, 996], [
       ["GLOBIZ car category browser", "Browse by category"],
       ["A Toyota Hilux listing with price, description and chat", "A listing, with chat and offers"],
       ["Marketplace search results for land plots with filters and map view", "Search, filter and map view"],
@@ -404,7 +404,7 @@ export const projects: Project[] = [
       "Moderation queue for reports, with a clear audit trail of who acted and when.",
     ],
     links: [{ label: "Discuss a similar project", href: "#contact", primary: true }],
-    gallery: shots("reallive-admin", [1400, 637], [
+    gallery: shots("reallive-admin", [1200, 546], [
       ["RealLive admin dashboard with platform statistics", "Platform overview"],
       ["Agency and host management table", "Agencies and hosts"],
       ["Live streams and transaction tables", "Live streams and coin history"],
@@ -437,7 +437,7 @@ export const projects: Project[] = [
       "Dark interface tuned for people who keep it open all day.",
     ],
     links: [{ label: "Discuss a similar project", href: "#contact", primary: true }],
-    gallery: shots("revexa", [1400, 840], [
+    gallery: shots("revexa", [1200, 720], [
       ["Revexa dashboard with sales figures and revenue chart", "Sales overview"],
       ["Product and customer analytics tables", "Products and customers"],
     ]),
@@ -469,7 +469,7 @@ export const projects: Project[] = [
       "A palette that reads as reassuring rather than clinical.",
     ],
     links: [{ label: "Discuss a similar project", href: "#contact", primary: true }],
-    gallery: shots("healio", [1400, 875], [
+    gallery: shots("healio", [1200, 750], [
       ["Healio health overview with vitals and BMI calculator", "Health overview"],
       ["Activity growth chart and appointment calendar", "Activity and appointments"],
     ]),
@@ -501,7 +501,7 @@ export const projects: Project[] = [
       "Biometric unlock on open.",
     ],
     links: [{ label: "Discuss a similar project", href: "#contact", primary: true }],
-    gallery: shots("sanchay", [1400, 840], [
+    gallery: shots("sanchay", [1200, 720], [
       ["Sanchay wallet screens: home, send money and insights", "Home, send money and insights"],
     ]),
   },
@@ -532,7 +532,7 @@ export const projects: Project[] = [
       "Delivery time, returns and support stated on the storefront itself.",
     ],
     links: [{ label: "Discuss a similar project", href: "#contact", primary: true }],
-    gallery: shots("kenakata", [1400, 840], [
+    gallery: shots("kenakata", [1200, 720], [
       ["Kenakata storefront with campaign banner and product grid", "Storefront and campaign"],
     ]),
   },
@@ -563,7 +563,7 @@ export const projects: Project[] = [
       "Offline downloads for learners on patchy connections.",
     ],
     links: [{ label: "Discuss a similar project", href: "#contact", primary: true }],
-    gallery: shots("pathshala", [1400, 840], [
+    gallery: shots("pathshala", [1200, 720], [
       ["Pathshala course catalogue with popular courses", "Course catalogue"],
     ]),
   },
@@ -594,7 +594,7 @@ export const projects: Project[] = [
       "Attendance flows into payroll without a manual export step.",
     ],
     links: [{ label: "Discuss a similar project", href: "#contact", primary: true }],
-    gallery: shots("karmi", [1400, 840], [
+    gallery: shots("karmi", [1200, 720], [
       ["Karmi HR attendance dashboard with department heatmap", "Attendance heatmap"],
     ]),
   },
@@ -625,7 +625,7 @@ export const projects: Project[] = [
       "Offline-first checkout on IndexedDB, syncing when the connection returns.",
     ],
     links: [{ label: "Discuss a similar project", href: "#contact", primary: true }],
-    gallery: shots("bikri", [1400, 840], [
+    gallery: shots("bikri", [1200, 720], [
       ["Bikri sales overview with revenue chart and branch share", "Sales overview"],
     ]),
   },
@@ -656,7 +656,7 @@ export const projects: Project[] = [
       "SMS reminders to cut no-shows.",
     ],
     links: [{ label: "Discuss a similar project", href: "#contact", primary: true }],
-    gallery: shots("daktardesk", [1400, 840], [
+    gallery: shots("daktardesk", [1200, 720], [
       ["DaktarDesk today's schedule across four doctors", "Today's schedule"],
     ]),
   },
