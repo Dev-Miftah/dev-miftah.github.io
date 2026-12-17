@@ -6,6 +6,9 @@ import { SectionHeading } from "../ui/SectionHeading";
 import { TiltCard } from "../ui/TiltCard";
 import { ProjectDialog } from "./ProjectDialog";
 
+/** The artwork refuses the context menu outright, menu entries and all. */
+const blockMenu = (e: React.MouseEvent) => e.preventDefault();
+
 type Filter = Category | "all";
 
 const FILTERS: Filter[] = ["all", "app", "dashboard", "web", "ui"];
@@ -94,7 +97,7 @@ function Card({ project, index, wide, onOpen }: CardProps) {
             className="flex h-full w-full flex-col text-left"
             aria-label={`Open case study: ${project.title}`}
           >
-            <div className="relative aspect-[5/3] overflow-hidden">
+            <div className="relative aspect-[5/3] overflow-hidden" onContextMenu={blockMenu}>
               <img
                 src={project.cover.src}
                 alt={project.cover.alt}

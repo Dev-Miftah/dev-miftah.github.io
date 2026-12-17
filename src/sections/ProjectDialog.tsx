@@ -3,6 +3,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { CATEGORY_LABEL, type Project } from "../data/projects";
 import { useScrollLock } from "../hooks/use-scroll-lock";
 
+/** The artwork refuses the context menu outright, menu entries and all. */
+const blockMenu = (e: React.MouseEvent) => e.preventDefault();
+
 const FOCUSABLE = 'a[href], button:not([disabled]), input, [tabindex]:not([tabindex="-1"])';
 
 type Props = { project: Project | null; onClose: () => void };
@@ -84,14 +87,18 @@ function Dialog({ project, onClose }: { project: Project; onClose: () => void })
         <div className="sticky top-0 z-20 flex items-start justify-between gap-4 border-b border-white/[0.07] bg-ink-900/80 px-5 py-4 backdrop-blur-xl sm:rounded-t-3xl sm:px-8 sm:py-5">
           <div className="flex min-w-0 items-center gap-3.5">
             {project.icon && (
-              <img
-                src={project.icon}
-                alt=""
-                width={192}
-                height={192}
-                draggable={false}
-                className="shielded h-11 w-11 shrink-0 rounded-xl border border-white/12"
-              />
+              /* Wrapped so the menu is blocked over the icon alone — the title
+                 beside it stays selectable and copyable. */
+              <span className="shrink-0" onContextMenu={blockMenu}>
+                <img
+                  src={project.icon}
+                  alt=""
+                  width={192}
+                  height={192}
+                  draggable={false}
+                  className="shielded h-11 w-11 rounded-xl border border-white/12"
+                />
+              </span>
             )}
             <div className="min-w-0">
               <h2 id="dialog-title" className="display truncate text-[length:var(--step-lg)]">
@@ -142,6 +149,7 @@ function Dialog({ project, onClose }: { project: Project; onClose: () => void })
           {/* ── Gallery ── */}
           <div className="mt-10">
             <div
+              onContextMenu={blockMenu}
               className={`relative overflow-hidden rounded-2xl border border-white/[0.07] bg-ink-900 ${
                 isPhone ? "grid place-items-center py-6" : ""
               }`}
@@ -179,7 +187,7 @@ function Dialog({ project, onClose }: { project: Project; onClose: () => void })
             </div>
 
             {project.gallery.length > 1 && (
-              <div className="mt-3 flex gap-2 overflow-x-auto pb-1">
+              <div className="mt-3 flex gap-2 overflow-x-auto pb-1" onContextMenu={blockMenu}>
                 {project.gallery.map((g, i) => (
                   <button
                     key={g.src}
